@@ -247,15 +247,15 @@ const skulls = d => d === '?' ? '???' : (d === 0 || d === '0' ? 'safe' : '⚔'.r
 const myName = () => { try { return localStorage.getItem('cc_name') || ''; } catch (e) { return ''; } };
 const votesOf = j => Object.values(j.votes || {});
 function renderJobs(){
-  const list = JOBS.slice().sort((a, b) => (a.order ?? 0) - (b.order ?? 0)).filter(j => FILTER === 'all' || j.status === FILTER);
+  const list = JOBS.slice().sort((a, b) => (a.status === 'soon') - (b.status === 'soon') || (a.order ?? 0) - (b.order ?? 0)).filter(j => FILTER === 'all' || j.status === FILTER);
   $('#notes').innerHTML = list.map((j, i) => { const v = votesOf(j).length; return `
-    <button class="note ${j.wizard ? 'wizard' : ''}" style="--t:${((i * 37) % 9 - 4)}deg" data-id="${esc(j.id)}">
+    <button class="note ${j.wizard ? 'wizard' : ''}${j.status === 'soon' ? ' soon' : ''}" style="--t:${((i * 37) % 9 - 4)}deg" data-id="${esc(j.id)}">
       <h3>${esc(j.title)}</h3>
       <div class="from">${esc(j.from)}</div>
       <div class="danger" title="Danger">${skulls(j.danger)}</div>
       ${v ? `<div class="votes">${icon('crossed-swords')} ${v} ${v === 1 ? 'hero wants' : 'heroes want'} this</div>` : ''}
       <div class="reward">${icon('swap-bag')} ${esc(j.reward)}</div>
-      ${j.status !== 'open' ? `<span class="stamp ${esc(j.status)}">${esc(j.status)}</span>` : ''}
+      ${j.status !== 'open' ? `<span class="stamp ${esc(j.status)}">${j.status === 'soon' ? 'Coming soon' : esc(j.status)}</span>` : ''}
     </button>`; }).join('') || '<p style="color:var(--cream)">No notices here.</p>';
   document.querySelectorAll('.note').forEach(n => n.onclick = () => openJob(n.dataset.id));
   if (OPEN_ID && !modal.classList.contains('hidden')) openJob(OPEN_ID, true);
@@ -264,7 +264,7 @@ function openJob(id, refresh){
   const j = JOBS.find(x => x.id === id); if (!j) return; OPEN_ID = id;
   const live = window.BOARD.live, mine = live && j.votes && j.votes[window.BOARD.uid];
   const names = votesOf(j);
-  const voteUI = !live ? '' : j.status === 'done' ? '' : `
+  const voteUI = j.status === 'soon' ? `<div class="voteBox"><b>Not yet!</b> This job opens in a later session. Keep an eye on the board.</div>` : !live ? '' : j.status === 'done' ? '' : `
     <div class="voteBox">
       <b>${names.length ? 'Heroes who want this job: ' + names.map(esc).join(', ') : 'Nobody has picked this job yet.'}</b>
       ${mine ? `<button class="btn plank small" id="unvote">Take back my vote</button>` : `
@@ -275,7 +275,7 @@ function openJob(id, refresh){
     </div>`;
   const html = `<h3 id="mTitle">${esc(j.title)}</h3><p class="muted" style="margin:0">${esc(j.from)}</p>
     <p style="font-size:21px">${esc(j.text)}</p>
-    <p><b>Reward:</b> ${esc(j.reward)}<br><b>Danger:</b> ${skulls(j.danger)}<br><b>Status:</b> ${j.status === 'open' ? 'Open' : esc(j.status)}${j.takenBy ? ' by ' + esc(j.takenBy) : ''}</p>${voteUI}`;
+    <p><b>Reward:</b> ${esc(j.reward)}<br><b>Danger:</b> ${skulls(j.danger)}<br><b>Status:</b> ${j.status === 'open' ? 'Open' : j.status === 'soon' ? 'Coming soon' : esc(j.status)}${j.takenBy ? ' by ' + esc(j.takenBy) : ''}</p>${voteUI}`;
   if (refresh) { const keep = $('#vname') ? $('#vname').value : null; $('#mBody').innerHTML = html; if (keep != null && $('#vname')) $('#vname').value = keep; }
   else openModal(html);
   if ($('#vote')) $('#vote').onclick = async () => {
