@@ -43,10 +43,9 @@ window.CAMPAIGN = {
   // ---------- PARTY ----------
   // Fill these in at Session Zero. icon: any name from icons.js (hood, shield, wizard-staff, crossed-swords, mailed-fist, open-book, ...)
   party: [
-    { name: "Hero One", race: "?", cls: "?", level: 1, icon: "crossed-swords", blurb: "Created at Session Zero.", link: "" },
-    { name: "Hero Two", race: "?", cls: "?", level: 1, icon: "shield", blurb: "Created at Session Zero.", link: "" },
-    { name: "Hero Three", race: "?", cls: "?", level: 1, icon: "hood", blurb: "Created at Session Zero.", link: "" },
-    { name: "Hero Four", race: "?", cls: "?", level: 1, icon: "wizard-staff", blurb: "Created at Session Zero.", link: "" }
+    // race and cls: fill in when known. link: the hero's D&D Beyond share link
+    { name: "Roger", race: "", cls: "", level: 1, icon: "crossed-swords", blurb: "Rat-slayer of the Sleeping Drake cellar. Friend to one very small thief.", link: "" },
+    { name: "Dexter", race: "", cls: "", level: 1, icon: "shield", blurb: "Explorer of mill tunnels. Diagnosed the rats with a terrible case of scale disease.", link: "" }
   ],
 
   // ---------- MAP ----------
@@ -66,7 +65,7 @@ window.CAMPAIGN = {
   // ---------- ADVENTURE LOG ----------
   // Newest first. Add a recap after each session.
   log: [
-    { n: 1, title: "Rats, Flour and a Very Small Thief", date: "Dec 12, 2026", text: "Our heroes answered Bertha's call and cleared the rats from the Sleeping Drake's cellar, then followed the trail to Millbrook Mill, where Tobin's son Torben was keeping watch. More rats. A secret tunnel. Shiny copper scales scattered in the dirt. At the end of the tunnel they found the grain thief: Nib, a tiny, starving kobold with a very dramatic case of \"scale disease\". Instead of turning him in, the heroes gave him every scale they had found and let him go home. Somewhere under the hill, something very big breathed out. Nobody in town knows what really happened... yet." },
+    { n: 1, title: "Rats, Flour and a Very Small Thief", date: "Dec 12, 2026", text: "Roger and Dexter answered Bertha's call and cleared the rats from the Sleeping Drake's cellar, then followed the trail to Millbrook Mill, where Tobin's son Torben was keeping watch. More rats. A secret tunnel. Shiny copper scales scattered in the dirt. At the end of the tunnel they found the grain thief: Nib, a tiny, starving kobold with a very dramatic case of \"scale disease\". Instead of turning him in, Roger and Dexter gave him every scale they had found and let him go home. Somewhere under the hill, something very big breathed out. Nobody in town knows what really happened... yet." },
     { n: 0, title: "Session Zero", date: "Dec 12, 2026", text: "Heroes were made. Dice were rolled. The adventure began the very same night." }
   ],
 

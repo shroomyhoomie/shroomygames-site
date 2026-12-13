@@ -60,7 +60,7 @@
 <!-- PARTY -->
 <section id="party" class="alt">
   <div class="wrap">
-    <div class="sec-head"><span id="hParty"></span><h2 id="partyTitle">The Party</h2><p>Our heroes, live. <b>Players: add your own hero!</b> Import your D&amp;D Beyond sheet and everyone sees your stats, HP and spell slots during the game.</p></div>
+    <div class="sec-head"><span id="hParty"></span><h2 id="partyTitle">The Party</h2><p>Our heroes, as of the latest session. Tap a hero's sheet link to see their full D&amp;D Beyond sheet.</p></div>
     <div id="heroBar" class="hidden" style="margin-bottom:16px"><button class="btn green" id="claimBtn"></button></div>
     <div id="heroEdit"></div>
     <div class="grid" id="partyGrid"></div>
@@ -375,8 +375,8 @@ function heroCard(h){
 function drawParty(){
   const sorted = (HEROES || []).slice().sort((a, b) => String(a.name).localeCompare(String(b.name)));
   const players = sorted.filter(h => !String(h.id).startsWith('dm-')), backups = sorted.filter(h => String(h.id).startsWith('dm-'));
-  const live = HERO_ON || players.length;
-  const addCard = HERO_ON && !myHero() && !EDITING ? `<button class="card addhero" id="addHeroCard">
+  const live = false; // players keep their heroes on D&D Beyond; this page shows the party from data.js (claiming switched off Dec 13)
+  const addCard = false ? `<button class="card addhero" id="addHeroCard">
     <span class="plus">+</span><span class="jua" style="font-size:24px">Your hero goes here</span>
     <span>1. On D&amp;D Beyond: <b>Manage</b>, then <b>Export to PDF</b><br>2. Tap here and pick that PDF<br>3. Check your stats and save</span>
     <span class="muted">No D&amp;D Beyond? You can type your stats in instead.</span></button>` : '';
@@ -385,9 +385,9 @@ function drawParty(){
   $('#partyGrid').innerHTML = live ? players.map(heroCard).join('') + addCard
     : C.party.map(p => `<div class="card pc">
   <div class="por">${icon(p.icon || 'hood')}</div>
-  <div><h3>${esc(p.name)}</h3><div><span class="tag">${esc(p.race)}</span><span class="tag">${esc(p.cls)}</span><span class="tag">Level ${p.level}</span></div>
+  <div><h3>${esc(p.name)}</h3><div>${p.race ? `<span class="tag">${esc(p.race)}</span>` : ''}${p.cls ? `<span class="tag">${esc(p.cls)}</span>` : ''}<span class="tag">Level ${p.level}</span></div>
   <p style="margin:6px 0 0">${esc(p.blurb)}</p>${p.link ? `<a href="${esc(p.link)}" target="_blank" rel="noopener">Character sheet</a>` : ''}</div></div>`).join('');
-  $('#heroBar').classList.toggle('hidden', !HERO_ON || EDITING);
+  $('#heroBar').classList.add('hidden');
   $('#claimBtn').innerHTML = icon('shield') + (myHero() ? ' Update my hero' : ' Add my hero');
   if ($('#addHeroCard')) $('#addHeroCard').onclick = () => $('#claimBtn').click();
   document.querySelectorAll('[data-hp]').forEach(b => b.onclick = () => {
