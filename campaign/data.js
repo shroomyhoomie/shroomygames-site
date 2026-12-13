@@ -11,7 +11,7 @@ window.CAMPAIGN = {
   pitch: "Hollowmere is a sleepy lakeside town where the fish are fat, the bread is warm and nothing exciting ever happens. Lately, though, something small and scaly has been raiding the mill at night, strange lights drift under the lake, and a very odd wizard has bought the crooked tower on the hill. The town needs help. The job board is full.",
 
   // Next session: update after each session. at = local date and time "YYYY-MM-DDTHH:MM" (powers the countdown and calendar buttons)
-  next: { at: "", when: "Today! Saturday, December 12", where: "TBD", what: "Session Zero with our first two heroes. Seats are still open, so ask Jess if you want to join in!" },
+  next: { at: "", when: "Date coming soon", where: "TBD", what: "Session 2: follow the trail up the old mine road. Seats are still open, so ask Jess if you want to join in!" },
 
   // ---------- CALENDAR ----------
   // Saved copy of the calendar. The DM kit's Live Board edits the live one. date "YYYY-MM-DD", time "18:00" (leave out for all day)
@@ -66,7 +66,8 @@ window.CAMPAIGN = {
   // ---------- ADVENTURE LOG ----------
   // Newest first. Add a recap after each session.
   log: [
-    { n: 0, title: "Session Zero", date: "Coming soon", text: "Heroes will be made. Dice will be rolled. Cider will be spilled." }
+    { n: 1, title: "Rats, Flour and a Very Small Thief", date: "Dec 12, 2026", text: "Our heroes answered Bertha's call and cleared the rats from the Sleeping Drake's cellar, then followed the trail to Millbrook Mill, where Tobin's son Torben was keeping watch. More rats. A secret tunnel. Shiny copper scales scattered in the dirt. At the end of the tunnel they found the grain thief: Nib, a tiny, starving kobold with a very dramatic case of \"scale disease\". Instead of turning him in, the heroes gave him every scale they had found and let him go home. Somewhere under the hill, something very big breathed out. Nobody in town knows what really happened... yet." },
+    { n: 0, title: "Session Zero", date: "Dec 12, 2026", text: "Heroes were made. Dice were rolled. The adventure began the very same night." }
   ],
 
   // ---------- HOUSE RULES ----------
