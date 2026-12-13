@@ -44,8 +44,8 @@ window.CAMPAIGN = {
   // Fill these in at Session Zero. icon: any name from icons.js (hood, shield, wizard-staff, crossed-swords, mailed-fist, open-book, ...)
   party: [
     // race and cls: fill in when known. link: the hero's D&D Beyond share link
-    { name: "Roger", race: "", cls: "", level: 1, icon: "crossed-swords", blurb: "Rat-slayer of the Sleeping Drake cellar. Friend to one very small thief.", link: "" },
-    { name: "Dexter", race: "", cls: "", level: 1, icon: "shield", blurb: "Explorer of mill tunnels. Diagnosed the rats with a terrible case of scale disease.", link: "" }
+    { name: "Roger", race: "Aasimar", cls: "Blood Hunter", level: 1, icon: "crossed-swords", blurb: "Rat-slayer of the Sleeping Drake cellar. Friend to one very small thief.", link: "" },
+    { name: "Dexter Morgan", race: "Dragonborn", cls: "Wizard", level: 1, icon: "wizard-staff", blurb: "Explorer of mill tunnels. Diagnosed the rats with a terrible case of scale disease.", link: "" }
   ],
 
   // ---------- MAP ----------
