@@ -22,21 +22,21 @@ window.CAMPAIGN = {
   // status: "open", "taken" or "done". danger: 0 (safe) to 3 (deadly-ish)
   // wizard: true gives it the purple paper
   jobs: [
-    { id: "rats", title: "RATS! In My Cellar!!", from: "Bertha Plum, The Sleeping Drake tavern", reward: "5 gold each + free supper", danger: 1, status: "open",
+    { id: "rats", title: "RATS! In My Cellar!!", from: "Bertha Plum, The Sleeping Drake tavern", reward: "5 gold each + free supper", danger: 1, status: "done", takenBy: "Roger & Dexter",
       text: "Something is gnawing through my cider barrels and it is NOT the cat. Brave souls wanted. Bring a broom. Or a sword. Probably a sword." },
-    { id: "grain", title: "Grain Thieves", from: "Tobin Ashgrove, Millbrook Mill", reward: "25 gold", danger: 2, status: "open",
+    { id: "grain", title: "Grain Thieves", from: "Tobin Ashgrove, Millbrook Mill", reward: "25 gold", danger: 2, status: "taken", takenBy: "Roger & Dexter",
       text: "Three nights now, sacks of grain gone. Tiny claw prints in the flour, leading up the old road toward the Copper Mine. I'm a miller, not a monster hunter. Please help." },
-    { id: "bridge", title: "Toll Trouble at Millbrook Bridge", from: "Warden Hask, Hollowmere Watch", reward: "40 gold", danger: 2, status: "open",
+    { id: "bridge", title: "Toll Trouble at Millbrook Bridge", from: "Warden Hask, Hollowmere Watch", reward: "40 gold", danger: 2, status: "soon",
       text: "A gang of 'toll collectors' has taken the bridge and is charging travelers a silver to cross. The town never approved any toll. Persuade them to leave, or make them." },
-    { id: "glowcaps", title: "Glowcaps Needed", from: "Wren Thistlewood, Herbalist", reward: "15 gold + a healing potion", danger: 2, status: "open",
+    { id: "glowcaps", title: "Glowcaps Needed", from: "Wren Thistlewood, Herbalist", reward: "15 gold + a healing potion", danger: 2, status: "soon",
       text: "I need a basket of glowcap mushrooms from the fairy ring past the orchard. They only shine at dusk. Warning: some of the mushrooms out there scream. Do not touch the purple ones." },
-    { id: "orchard", title: "Bloodsuckers in the Orchard", from: "Gemma Bramble, Bramblewick Orchard", reward: "20 gold + a barrel of cider", danger: 1, status: "open",
+    { id: "orchard", title: "Bloodsuckers in the Orchard", from: "Gemma Bramble, Bramblewick Orchard", reward: "20 gold + a barrel of cider", danger: 1, status: "soon",
       text: "Some flappy, pointy-nosed pests are draining my goats and my pickers. They come out at sundown. Bring torches and long sleeves." },
-    { id: "dog", title: "LOST: One Very Good Dog", from: "Pip (age 9)", reward: "My best rock and a hug", danger: 0, status: "open",
+    { id: "dog", title: "LOST: One Very Good Dog", from: "Pip (age 9)", reward: "My best rock and a hug", danger: 0, status: "soon",
       text: "His name is Biscuit. He is brown and round and he snores. He ran toward the Gloomfen after a frog. PLEASE find him. The rock is very good." },
-    { id: "lighthouse", title: "The Light at Lantern Point Went Out", from: "Harbormaster Odile Grey", reward: "60 gold", danger: 3, status: "open",
+    { id: "lighthouse", title: "The Light at Lantern Point Went Out", from: "Harbormaster Odile Grey", reward: "60 gold", danger: 3, status: "soon",
       text: "The lighthouse keeper hasn't been seen in a week and the lamp is dark. Fishermen say they've seen shadows moving up there that don't belong to anyone. Experienced adventurers only." },
-    { id: "collector", title: "Assistants Wanted for a Distinguished Collector", from: "Archmagister Quillibus Vane, The Curio Spire", reward: "100 gold per curiosity", danger: "?", status: "open", wizard: true,
+    { id: "collector", title: "Assistants Wanted for a Distinguished Collector", from: "Archmagister Quillibus Vane, The Curio Spire", reward: "100 gold per curiosity", danger: "?", status: "soon", wizard: true,
       text: "Discreet, capable individuals sought for the retrieval of rare curiosities. Strange objects, ancient trinkets, anything that glows. No questions asked, no questions answered. Apply in person at the Curio Spire. Please wipe your feet." }
   ],
 
@@ -65,7 +65,7 @@ window.CAMPAIGN = {
   // ---------- ADVENTURE LOG ----------
   // Newest first. Add a recap after each session.
   log: [
-    { n: 1, title: "Rats, Flour and a Very Small Thief", date: "Dec 12, 2026", text: "Roger and Dexter answered Bertha's call and cleared the rats from the Sleeping Drake's cellar, then followed the trail to Millbrook Mill, where Tobin's son Torben was keeping watch. More rats. A secret tunnel. Shiny copper scales scattered in the dirt. At the end of the tunnel they found the grain thief: Nib, a tiny, starving kobold with a very dramatic case of \"scale disease\". Instead of turning him in, Roger and Dexter gave him every scale they had found and let him go home. Somewhere under the hill, something very big breathed out. Nobody in town knows what really happened... yet." },
+    { n: 1, title: "Rats, Flour and a Very Small Thief", date: "Dec 12, 2026", text: "Roger and Dexter answered Bertha's call and cleared the rats from the Sleeping Drake's cellar, then followed the trail to Millbrook Mill, where Tobin's son Torben was supposed to be keeping watch. They found him fast asleep and had to talk him into letting them search the cellar. More rats. A secret tunnel. Shiny copper scales scattered in the dirt. At the end of the tunnel they found the grain thief: Nib, a tiny, starving kobold with a very dramatic case of \"scale disease\". Instead of turning him in, Roger and Dexter gave him every scale they had found and let him go home. Somewhere under the hill, something very big breathed out. Nobody in town knows what really happened... yet." },
     { n: 0, title: "Session Zero", date: "Dec 12, 2026", text: "Heroes were made. Dice were rolled. The adventure began the very same night." }
   ],
 
