@@ -49,12 +49,13 @@ window.CAMPAIGN = {
   ],
 
   // ---------- MAP ----------
+  // seen: the session the heroes first explored it (gets a green flag and joins the trail). next: true marks the next stop with a gold star. Everything else stays foggy.
   places: [
-    { id: "town", name: "Hollowmere", x: 485, y: 318, text: "A cozy lakeside town of fishers, bakers and gossips. Everyone knows everyone, and everyone has an opinion about the new wizard." },
-    { id: "drake", name: "The Sleeping Drake", x: 560, y: 380, below: true, text: "The town's tavern, run by Bertha Plum. Warm fire, strong cider, and the job board by the door." },
+    { id: "town", name: "Hollowmere", x: 485, y: 318, seen: 1, text: "A cozy lakeside town of fishers, bakers and gossips. Everyone knows everyone, and everyone has an opinion about the new wizard." },
+    { id: "drake", name: "The Sleeping Drake", x: 560, y: 380, below: true, seen: 1, text: "The town's tavern, run by Bertha Plum. Warm fire, strong cider, and the job board by the door." },
     { id: "lake", name: "Hollow Lake", x: 330, y: 420, text: "Deep, cold and very still. Fishermen swear the water is warm in the middle, even in winter." },
-    { id: "mine", name: "Old Copper Mine", x: 700, y: 190, text: "Closed for fifty years after the miners said the walls were 'breathing'. Lately someone has been digging there again." },
-    { id: "mill", name: "Millbrook Mill & Bridge", x: 670, y: 428, below: true, text: "Tobin's mill and the stone bridge where the road leaves town." },
+    { id: "mine", name: "Old Copper Mine", x: 700, y: 190, next: true, text: "Closed for fifty years after the miners said the walls were 'breathing'. Lately someone has been digging there again." },
+    { id: "mill", name: "Millbrook Mill & Bridge", x: 670, y: 428, below: true, seen: 1, text: "Tobin's mill and the stone bridge where the road leaves town." },
     { id: "orchard", name: "Bramblewick Orchard", x: 250, y: 240, text: "Apple trees, goats and the best cider in the valley." },
     { id: "ring", name: "Fairy Ring Glade", x: 140, y: 150, text: "A circle of glowing mushrooms in a mossy clearing. Some of them are rude." },
     { id: "fen", name: "Gloomfen", x: 170, y: 470, text: "A foggy marsh full of frogs, reeds and strange floating lights." },
