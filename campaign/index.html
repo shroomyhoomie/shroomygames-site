@@ -7,9 +7,9 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-<script src="icons.js"></script>
-<script src="data.js"></script>
+<link rel="stylesheet" href="style.css?v=20261224b">
+<script src="icons.js?v=20261224b"></script>
+<script src="data.js?v=20261224b"></script>
 <style>
 /* ===== interactive layer (Dec 24 2026): village scene, rooms, Nib, celebrations, adventure map ===== */
 body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
@@ -128,7 +128,7 @@ section[data-room]{padding-top:22px}
 <section id="board" data-room="jobs">
   <div class="wrap">
     <div class="sec-head"><span id="hBoard"></span><h2>The Job Board</h2><span class="livetag hidden" id="liveTag">● Live</span>
-      <p>Pinned by the door of The Sleeping Drake. Tap a notice to read it, then vote for the jobs your hero wants. Everyone sees the votes live.</p></div>
+      <p>Pinned by the door of The Sleeping Drake. Tap a notice to read it, and vote when a job opens. Everyone sees the votes live.</p></div>
     <div class="board">
       <div class="board-tabs" role="group" aria-label="Filter jobs">
         <button data-f="all" aria-pressed="true">All</button>
@@ -181,7 +181,7 @@ section[data-room]{padding-top:22px}
 <!-- MAP -->
 <section id="map" data-room="map">
   <div class="wrap">
-    <div class="sec-head"><span id="hMap"></span><h2>The Hollowmere Valley</h2><p>Tap a place to learn about it. Explored places get a green flag, the gold star is the next stop, and the foggy ones are still a mystery.</p></div>
+    <div class="sec-head"><span id="hMap"></span><h2>The Hollowmere Valley</h2><p>Tap a place to learn about it. Explored places get a green check, the red flag shows where the party was last, the gold star is the next stop, and the foggy ones are still a mystery.</p></div>
     <div class="mapstat" id="mapstat"></div><div class="mapbox" id="mapbox"></div>
     <div class="card mapinfo" id="mapinfo"><h3>Hollowmere</h3><p>Tap a pin on the map.</p></div>
   </div>
@@ -271,6 +271,24 @@ section[data-room]{padding-top:22px}
 const C = window.CAMPAIGN, $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
+// ----- keeping the live board and data.js in step -----
+// The live board normally wins. But if it is still showing a session we have already played (per the adventure log here), the newer info in data.js wins.
+const PLAYED = Math.max(-1, ...(C.log || []).map(l => +l.n || 0)), BASE_NEXT = { ...C.next }, BASE_JOBS = C.jobs.map(j => ({ ...j }));
+const sessionNo = t => { const m = String(t || '').match(/session\s*(\d+|zero|one)/i); return m ? ({ zero: 0, one: 1 })[m[1].toLowerCase()] ?? +m[1] : null; };
+function nextIsOld(n){
+  const no = sessionNo(n.what) ?? sessionNo(n.when); if (no !== null) { if (no <= PLAYED) return true; }
+  const a = Date.parse(n.at || ''), b = Date.parse(BASE_NEXT.at || '');
+  return !isNaN(a) && !isNaN(b) && a < b && a + 6 * 3600e3 < Date.now();
+}
+const RANK = { soon: 0, open: 1, taken: 2, done: 3 };
+function freshJobs(list){
+  const base = id => BASE_JOBS.find(j => j.id === id), behind = j => { const b = base(j.id); return b && RANK[b.status] >= 2 && (RANK[j.status] ?? 1) < RANK[b.status]; };
+  const old = list.some(behind);
+  return !old ? list : list.map(j => { const b = base(j.id); return behind(j) ? { ...j, status: b.status, takenBy: b.takenBy || '' } : b && b.status === 'soon' && j.status === 'open' ? { ...j, status: 'soon' } : j; });
+}
+const freshEvents = l => l.filter(e => { const no = e && sessionNo(e.title); return !(no !== null && no !== undefined && no <= PLAYED && Date.parse(e.date + 'T23:59') >= Date.now()); });
+const freshLog = l => l.concat((C.log || []).filter(b => !l.some(x => +x.n === +b.n)));
+
 // ----- hero + headings -----
 $('#brand').innerHTML = icon('dragon-head') + ' Copper &amp; Curios';
 $('#title').textContent = C.title;
@@ -312,7 +330,7 @@ function drawNext(){ const d = nextStart(), cd = d ? countdown(d) : '';
   $('#nextUp').innerHTML = `<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
   <span style="color:var(--gold)">${icon('lantern-flame')}</span>
   <div><div class="jua" style="font-size:22px;color:var(--gold)">Next session${cd ? ` <span style="font-size:17px;color:var(--cream)">· ${esc(cd)}</span>` : ''}</div>
-  <div>${esc(C.next.what)}</div><div class="muted">${esc(C.next.when)} · ${esc(C.next.where)}</div>
+  <div>${esc(C.next.what)}</div><div class="muted">${esc(C.next.when)} · ${!C.next.where || C.next.where === 'TBD' ? 'place to be decided' : esc(C.next.where)}</div>
   ${d && cd ? calLinks(d) : ''}</div></div>`; }
 drawNext();
 
@@ -348,7 +366,7 @@ function openJob(id, refresh){
   const j = JOBS.find(x => x.id === id); if (!j) return; OPEN_ID = id;
   const live = window.BOARD.live, mine = live && j.votes && j.votes[window.BOARD.uid];
   const names = votesOf(j);
-  const voteUI = j.status === 'soon' ? `<div class="voteBox"><b>Not yet!</b> This job opens in a later session. Keep an eye on the board.</div>` : !live ? '' : j.status === 'done' ? '' : `
+  const voteUI = j.status === 'soon' ? `<div class="voteBox"><b>Not yet!</b> This job opens in a later session. Keep an eye on the board.</div>` : j.status === 'taken' ? `<div class="voteBox"><b>${esc(j.takenBy || 'The party')} ${/&| and |,/.test(j.takenBy || '') ? 'are' : 'is'} on it!</b> This job is already underway.</div>` : !live ? '' : j.status === 'done' ? '' : `
     <div class="voteBox">
       <b>${names.length ? 'Heroes who want this job: ' + names.map(esc).join(', ') : 'Nobody has picked this job yet.'}</b>
       ${mine ? `<button class="btn plank small" id="unvote">Take back my vote</button>` : `
@@ -370,8 +388,8 @@ function openJob(id, refresh){
   };
   if ($('#unvote')) $('#unvote').onclick = async () => { try { await window.BOARD.unvote(j.id); } catch (e) { $('#vmsg').textContent = 'That didn\'t work. Try again.'; } };
 }
-window.BOARD.setJobs = list => { JOBS = list; renderJobs(); };
-window.BOARD.setNext = n => { if (n) { C.next = { ...C.next, ...n }; drawNext(); if (window.BOARD.setEvents) drawCal(); } };
+window.BOARD.setJobs = list => { JOBS = freshJobs(list); renderJobs(); };
+window.BOARD.setNext = n => { if (n) { C.next = nextIsOld(n) ? { ...BASE_NEXT } : { ...BASE_NEXT, ...n }; drawNext(); if (window.BOARD.setEvents) drawCal(); } };
 window.BOARD.setLive = on => { $('#liveTag').classList.toggle('hidden', !on); };
 document.querySelectorAll('.board-tabs button').forEach(b => b.onclick = () => {
   document.querySelectorAll('.board-tabs button').forEach(x => x.setAttribute('aria-pressed', x === b));
@@ -762,7 +780,7 @@ window.BOARD.setAvailAll = m => { AVAIL = m || {}; drawCal(); };
 $('#calPrev').onclick = () => { CAL_VIEW = new Date(CAL_VIEW.getFullYear(), CAL_VIEW.getMonth() - 1, 1); CAL_DAY = null; drawCal(); };
 $('#calNext').onclick = () => { CAL_VIEW = new Date(CAL_VIEW.getFullYear(), CAL_VIEW.getMonth() + 1, 1); CAL_DAY = null; drawCal(); };
 drawCal();
-window.BOARD.setEvents = list => { if (Array.isArray(list)) { EVENTS = list; drawCal(); } };
+window.BOARD.setEvents = list => { if (Array.isArray(list)) { EVENTS = freshEvents(list); drawCal(); } };
 
 // ----- live turn order (the DM's Combat tab) -----
 let COMBAT = null;
@@ -807,11 +825,11 @@ window.BOARD.setHandouts = l => { HANDOUTS = Array.isArray(l) ? l : []; drawHand
 // ----- log -----
 function drawLog(list){ $('#logList').innerHTML = (list || []).slice().sort((a, b) => (+b.n || 0) - (+a.n || 0)).map(l => `<div class="card entry"><h3>Session ${esc(l.n)}: ${esc(l.title)}<small>${esc(l.date)}</small></h3><p style="margin:6px 0 0">${esc(l.text).replace(/\n/g, '<br>')}</p></div>`).join('') || '<p class="muted">No sessions yet.</p>'; }
 drawLog(C.log);
-window.BOARD.setLog = l => { if (Array.isArray(l) && l.length) drawLog(l); };
+window.BOARD.setLog = l => { if (Array.isArray(l) && l.length) drawLog(freshLog(l)); };
 
 // ----- quest journal (the DM adds entries from the Live Board) -----
 $('#hJournal').innerHTML = icon('open-book');
-let JOURNAL = [], JTAB = 'quest';
+let JOURNAL = C.journal || [], JTAB = 'quest';
 function drawJournal(){
   const list = JOURNAL.filter(e => (e.kind || 'quest') === JTAB).sort((a, b) => (a.status === 'done') - (b.status === 'done') || String(a.name).localeCompare(String(b.name)));
   const empty = { quest: "No quests yet. Pick a job from the board!", npc: "You haven't met anyone worth writing down yet.", place: "No places explored yet." }[JTAB];
@@ -820,7 +838,7 @@ function drawJournal(){
 }
 document.querySelectorAll('#jTabs [data-j]').forEach(b => b.onclick = () => { JTAB = b.dataset.j; drawJournal(); });
 drawJournal();
-window.BOARD.setJournal = l => { JOURNAL = Array.isArray(l) ? l : []; drawJournal(); };
+window.BOARD.setJournal = l => { JOURNAL = Array.isArray(l) && l.length ? l : (C.journal || []); drawJournal(); };
 
 // ----- party bag: shared coins and loot, anyone in the party can edit -----
 $('#hBag').innerHTML = icon('swap-bag');
@@ -866,15 +884,15 @@ function nibSVG(cls){ return `<svg class="nib ${cls || ''}" viewBox="0 0 80 80" 
   <circle cx="37" cy="38" r="1" fill="#3e2616"/><circle cx="43" cy="38" r="1" fill="#3e2616"/><path class="ln" d="M35 43 Q40 47 45 43"/>
   <ellipse cx="26" cy="36" rx="3" ry="1.8" fill="#f08a8a" opacity=".6"/><ellipse cx="54" cy="36" rx="3" ry="1.8" fill="#f08a8a" opacity=".6"/></svg>`; }
 const NIB_ROOM = {
-  home: ['Hello, big friends!', 'Nib keep watch on the town for you. Tap things in the picture. Things wiggle!'],
-  jobs: ['Job board!', 'Nib can\'t read, but Nib like the pictures. Tap a note to read it, then say which job your hero wants.'],
+  home: ['Hello, big friends!', 'Shh! Nib is hiding. Nobody in town knows about Nib, only you. Tap things in the picture. Things wiggle!'],
+  jobs: ['Job board!', 'Nib can\'t read, but Nib like the pictures. Tap a note to read it. When a job opens, say if your hero wants it!'],
   party: ['The heroes!', 'Very tall. Very brave. Nib a little scared of the sword. The party bag is down below.'],
   calendar: ['Who can come?', 'Tap a day and tell everyone if you can make it. Nib bring snacks. (Nib eat the snacks.)'],
   story: ['The story so far', 'Handouts, the quest journal and every session. Nib is in one! Nib very famous now.'],
-  map: ['The valley', 'Places the heroes visit get a flag. Foggy places are still a mystery. The gold star is where we go next!'],
+  map: ['The valley', 'Places the heroes visit get a green check. Foggy places are still a mystery. The gold star is where we go next!'],
   guide: ['New to adventures?', 'Nib too! Roll the dice. Big number good. Small number... still fun.']
 };
-const NIB_EXTRA = ['Nib not steal grain anymore. Mostly.', 'Shiny! ...oh. It\'s just a button.', 'Nib practice brave face. Grrr!', 'Copper is Nib\'s favorite color. Also Nib\'s only color.',
+const NIB_EXTRA = ['Nib only borrow grain. For babies. Nib is sorry about barrels.', 'Shiny! ...oh. It\'s just a button.', 'Nib practice brave face. Grrr!', 'Copper is Nib\'s favorite color. Also Nib\'s only color.',
   'Kobolds very good at hide and seek. Nib winning right now.', 'Nib like heroes who are kind to little ones.', 'If you find something shiny, Nib can look after it. For safety.'];
 let nibN = 0;
 function nibSay(room){ const [t, p] = NIB_ROOM[room] || NIB_ROOM.home;
@@ -928,7 +946,7 @@ let LOG_NOW = C.log;
 function drawTiles(){
   const open = (JOBS || []).filter(j => j.status === 'open').length, d = nextStart(), cd = d ? countdown(d) : '';
   const seen = C.places.filter(p => p.seen).length, last = (LOG_NOW || []).slice().sort((a, b) => (+b.n || 0) - (+a.n || 0))[0];
-  const T = [['jobs', 'scroll-unfurled', 'Job Board', open ? `${open} open job${open > 1 ? 's' : ''}` : 'See the notices', '#8a5a33'],
+  const T = [['jobs', 'scroll-unfurled', 'Job Board', open ? `${open} open job${open > 1 ? 's' : ''}` : (JOBS || []).some(j => j.status === 'taken') ? `${JOBS.filter(j => j.status === 'taken').length} in progress` : 'See the notices', '#8a5a33'],
     ['party', 'crossed-swords', 'The Party', `${C.party.length} heroes + bag`, '#6b4a7a'],
     ['calendar', 'sands-of-time', 'Calendar', cd || (d ? d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : 'Mark your days'), '#3f6b35'],
     ['story', 'open-book', 'Story', last ? `Session ${last.n} recap` : 'Journal + log', '#a8432f'],
@@ -944,7 +962,7 @@ $('#vsNext').onclick = () => go('calendar');
 // keep tiles fresh when the live board updates
 (o => window.BOARD.setJobs = l => { o(l); drawTiles(); })(window.BOARD.setJobs);
 (o => window.BOARD.setNext = n => { o(n); drawTiles(); })(window.BOARD.setNext);
-(o => window.BOARD.setLog = l => { o(l); if (Array.isArray(l) && l.length) { LOG_NOW = l; drawTiles(); } })(window.BOARD.setLog);
+(o => window.BOARD.setLog = l => { o(l); if (Array.isArray(l) && l.length) { LOG_NOW = freshLog(l); drawTiles(); } })(window.BOARD.setLog);
 
 // ----- the Hollowmere scene -----
 const SCENE_EGG = {
@@ -952,7 +970,7 @@ const SCENE_EGG = {
   mine: 'The Old Copper Mine. Closed for fifty years. Lately someone has been digging there again.',
   lake: 'Hollow Lake. Fishermen swear the middle stays warm, even in winter. And what are those lights?',
   tavern: 'The Sleeping Drake. Warm fire, strong cider, and the job board by the door.',
-  mill: 'Millbrook Mill. The grain is safe again, thanks to the heroes.',
+  mill: 'Millbrook Mill. Tobin still wonders who took his grain. The heroes know, but they have not told anyone.',
   moon: 'Make a wish on a shooting star!'
 };
 let sceneW = 0;
@@ -975,14 +993,14 @@ function drawScene(){
       <g class="vs-mo"><circle cx="${wide ? 560 : 362}" cy="${wide ? 70 : T + 66}" r="18" fill="#ffe9b0"/><circle cx="${wide ? 553 : 356}" cy="${wide ? 65 : T + 61}" r="3.5" fill="#f1cf86"/><circle cx="${wide ? 566 : 368}" cy="${wide ? 77 : T + 72}" r="4.5" fill="#f1cf86"/></g></g>
     <g transform="translate(0 ${T})">
       <path d="M-300 170L-230 120 -170 150 -100 104 -30 150 20 118 80 160 140 96 200 150 250 120 300 160 350 110 400 140 460 100 530 150 600 115 700 150V240H-300Z" fill="#33294d"/>
-      <g data-egg="mine" role="button" tabindex="0" aria-label="The Old Copper Mine"><path d="M10 160 L70 92 L130 160Z" fill="#4a3a5e"/><path d="M58 160 v-22 a12 12 0 0 1 24 0 v22Z" fill="#120e1c"/><path d="M55 160v-24h30v24M55 136h30" fill="none" stroke="#8a5a33" stroke-width="4"/>
-        <g class="vs-puff" fill="#cfc2dd"><circle cx="70" cy="130" r="5"/><circle cx="76" cy="122" r="4"/></g></g>
-      <path d="M230 150 Q300 112 372 150Z" fill="#3f3460"/>
+      <g transform="translate(244 0)"><g data-egg="mine" role="button" tabindex="0" aria-label="The Old Copper Mine"><path d="M10 160 L70 92 L130 160Z" fill="#4a3a5e"/><path d="M58 160 v-22 a12 12 0 0 1 24 0 v22Z" fill="#120e1c"/><path d="M55 160v-24h30v24M55 136h30" fill="none" stroke="#8a5a33" stroke-width="4"/>
+        <g class="vs-puff" fill="#cfc2dd"><circle cx="70" cy="130" r="5"/><circle cx="76" cy="122" r="4"/></g></g></g>
+      <g transform="translate(-118 0)"><path d="M230 150 Q300 112 372 150Z" fill="#3f3460"/>
       <g data-egg="spire" role="button" tabindex="0" aria-label="The Curio Spire"><ellipse cx="302" cy="146" rx="26" ry="4" fill="#00000044"/>
         <g class="vs-spire"><path d="M290 112 l24 0 -4 8 -16 0Z" fill="#5a4a6a"/><circle cx="296" cy="124" r="3" fill="#5a4a6a"/><circle cx="309" cy="127" r="2.2" fill="#5a4a6a"/>
           <g transform="rotate(6 302 80)"><rect x="291" y="58" width="22" height="54" fill="#6b4a7a" stroke="#2c2440" stroke-width="3"/><path d="M285 60 L302 24 L319 60Z" fill="#8a6aa0" stroke="#2c2440" stroke-width="3"/>
             <rect class="vs-sw" x="298" y="68" width="8" height="10" rx="4" fill="#e9d6ff"/><rect class="vs-sw" x="298" y="88" width="8" height="10" rx="4" fill="#ffd36a"/><circle cx="302" cy="22" r="3" fill="#ffd66b"/></g>
-          <g class="vs-spark"><circle cx="280" cy="50" r="2"/><circle cx="326" cy="44" r="2.4"/><circle cx="318" cy="96" r="1.8"/><circle cx="284" cy="88" r="2"/><circle cx="302" cy="10" r="2.2"/></g></g></g>
+          <g class="vs-spark"><circle cx="280" cy="50" r="2"/><circle cx="326" cy="44" r="2.4"/><circle cx="318" cy="96" r="1.8"/><circle cx="284" cy="88" r="2"/><circle cx="302" cy="10" r="2.2"/></g></g></g></g>
       <path d="M-300 196Q-150 168 0 192Q100 166 200 186T400 178Q550 166 700 192V300H-300Z" fill="#26402f"/>${wide ? trees : trees}
       <g data-egg="tavern" role="button" tabindex="0" aria-label="The Sleeping Drake tavern">
         <circle cx="200" cy="196" r="34" fill="url(#vsWarm)" opacity=".5"/>

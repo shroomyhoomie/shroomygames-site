@@ -49,7 +49,7 @@ window.CAMPAIGN = {
   ],
 
   // ---------- MAP ----------
-  // seen: the session the heroes first explored it (gets a green flag and joins the trail). next: true marks the next stop with a gold star. Everything else stays foggy.
+  // seen: the session the heroes first explored it (gets a green check and joins the trail). next: true marks the next stop with a gold star. Everything else stays foggy.
   places: [
     { id: "town", name: "Hollowmere", x: 485, y: 318, seen: 1, text: "A cozy lakeside town of fishers, bakers and gossips. Everyone knows everyone, and everyone has an opinion about the new wizard." },
     { id: "drake", name: "The Sleeping Drake", x: 560, y: 380, below: true, seen: 1, text: "The town's tavern, run by Bertha Plum. Warm fire, strong cider, and the job board by the door." },
@@ -66,8 +66,23 @@ window.CAMPAIGN = {
   // ---------- ADVENTURE LOG ----------
   // Newest first. Add a recap after each session.
   log: [
-    { n: 1, title: "Rats, Flour and a Very Small Thief", date: "Dec 12, 2026", text: "Roger and Dexter answered Bertha's call and cleared the rats from the Sleeping Drake's cellar, then followed the trail to Millbrook Mill, where Tobin's son Torben was supposed to be keeping watch. They found him fast asleep and had to talk him into letting them search the cellar. More rats. A secret tunnel. Shiny copper scales scattered in the dirt. At the end of the tunnel they found the grain thief: Nib, a tiny, starving kobold with a very dramatic case of \"scale disease\". Instead of turning him in, Roger and Dexter gave him every scale they had found and let him go home. Somewhere under the hill, something very big breathed out. Nobody in town knows what really happened... yet." },
+    { n: 1, title: "Rats, Flour and a Very Small Thief", date: "Dec 12, 2026", text: "Roger and Dexter answered Bertha's call and cleared the rats from the Sleeping Drake's cellar, then followed the trail to Millbrook Mill, where Tobin's son Torben was supposed to be keeping watch. They found him fast asleep and had to talk him into letting them search the cellar. More rats. A secret tunnel. Shiny copper scales scattered in the dirt. At the end of the tunnel they found the grain thief: Nib, a tiny, starving kobold who was sick with a terrible case of scale disease. Instead of turning him in, Roger and Dexter gave him every scale they had found and let him go home. Somewhere under the hill, something very big breathed out. Nobody in town knows what really happened... yet." },
     { n: 0, title: "Session Zero", date: "Dec 12, 2026", text: "Heroes were made. Dice were rolled. The adventure began the very same night." }
+  ],
+
+  // ---------- QUEST JOURNAL ----------
+  // Shows until the live journal has entries. Only things the heroes already know!
+  journal: [
+    { kind: "quest", name: "Follow Nib to the Coppertail clan", status: "open", text: "Nib, a tiny, starving kobold, ran down a second tunnel toward the hills and the old mine. His parting words: 'Great Mother will be sad if you follow!' Who is Great Mother?" },
+    { kind: "quest", name: "Grain Thieves", status: "open", text: "Tobin wants the grain thieving stopped (25 gold). We know the thief is Nib, and that he's starving... but we haven't told anyone." },
+    { kind: "quest", name: "RATS! In My Cellar!!", status: "done", text: "Cleared the rats from Bertha's cellar at the Sleeping Drake. 5 gold each and a free supper." },
+    { kind: "npc", name: "Bertha Plum", text: "Runs the Sleeping Drake tavern. Loud, floury, generous. Hates rats." },
+    { kind: "npc", name: "Tobin Ashgrove", text: "Miller at Millbrook Mill. Nervous, wants his grain back. Paying 25 gold to stop the thieves." },
+    { kind: "npc", name: "Torben Ashgrove", text: "Tobin's son. Was supposed to guard the mill... we found him fast asleep. Let us search the cellar." },
+    { kind: "npc", name: "Nib", text: "A tiny kobold of the Coppertail clan, starving and sick with a terrible case of scale disease. Took grain 'for the babies'. Carries copper scales. We let him go." },
+    { kind: "place", name: "The Sleeping Drake", text: "Hollowmere's tavern. Warm, loud, smells like cider and fresh bread. Formerly full of rats." },
+    { kind: "place", name: "Millbrook Mill", text: "Tobin's mill by the bridge. Grain keeps going missing." },
+    { kind: "place", name: "The mill tunnel", text: "A kobold-sized tunnel under the mill, glittering with copper scales. It leads to a hidden grain stash, then splits toward the hills and the old mine. Something big breathes down there." }
   ],
 
   // ---------- HOUSE RULES ----------
