@@ -45,7 +45,8 @@ window.CAMPAIGN = {
   party: [
     // race and cls: fill in when known. link: the hero's D&D Beyond share link
     { name: "Roger", race: "Aasimar", cls: "Blood Hunter", level: 1, icon: "crossed-swords", blurb: "Rat-slayer of the Sleeping Drake cellar. Friend to one very small thief.", link: "" },
-    { name: "Dexter Morgan", race: "Dragonborn", cls: "Wizard", level: 1, icon: "wizard-staff", blurb: "Explorer of mill tunnels. Diagnosed the rats with a terrible case of scale disease.", link: "" }
+    { name: "Dexter Morgan", race: "Dragonborn", cls: "Wizard", level: 1, icon: "wizard-staff", blurb: "Explorer of mill tunnels. Diagnosed the rats with a terrible case of scale disease.", link: "" },
+    { name: "Mr. Williams", race: "Human", cls: "Rogue", level: 2, icon: "hood", blurb: "Detective plague doctor, new in town. Asks a lot of questions through that beak.", link: "" }
   ],
 
   // ---------- MAP ----------
