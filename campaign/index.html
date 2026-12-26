@@ -7,9 +7,9 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261226e">
-<script src="icons.js?v=20261226e"></script>
-<script src="data.js?v=20261226e"></script>
+<link rel="stylesheet" href="style.css?v=20261226f">
+<script src="icons.js?v=20261226f"></script>
+<script src="data.js?v=20261226f"></script>
 <style>
 /* ===== interactive layer (Dec 24 2026): village scene, rooms, Nib, celebrations, adventure map ===== */
 body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
@@ -283,9 +283,8 @@ function nextIsOld(n){
 const RANK = { soon: 0, open: 1, taken: 2, done: 3 };
 function freshJobs(list){
   const base = id => BASE_JOBS.find(j => j.id === id), behind = j => { const b = base(j.id); return b && RANK[b.status] >= 2 && (RANK[j.status] ?? 1) < RANK[b.status]; };
-  // the live board wins, except for jobs already finished in a played session; brand new notices show until they are pinned live
-  return list.map(j => behind(j) ? { ...j, status: base(j.id).status, takenBy: base(j.id).takenBy || '' } : j)
-    .concat(BASE_JOBS.filter(b => b.id === 'spoons' && !list.some(j => j.id === b.id)).map(b => ({ ...b, order: 2.5, votes: {}, local: true })));
+  // the live board wins, except for jobs already finished in a played session
+  return list.map(j => behind(j) ? { ...j, status: base(j.id).status, takenBy: base(j.id).takenBy || '' } : j);
 }
 const freshEvents = l => l.filter(e => { const no = e && sessionNo(e.title); return !(no !== null && no !== undefined && no <= PLAYED && Date.parse(e.date + 'T23:59') >= Date.now()); });
 const freshLog = l => l.concat((C.log || []).filter(b => !l.some(x => +x.n === +b.n)));
@@ -367,7 +366,7 @@ function openJob(id, refresh){
   const j = JOBS.find(x => x.id === id); if (!j) return; OPEN_ID = id;
   const live = window.BOARD.live, mine = live && j.votes && j.votes[window.BOARD.uid];
   const names = votesOf(j);
-  const voteUI = j.status === 'soon' ? `<div class="voteBox"><b>Not yet!</b> This job opens in a later session. Keep an eye on the board.</div>` : j.status === 'taken' ? `<div class="voteBox"><b>${esc(j.takenBy || 'The party')} ${/&| and |,/.test(j.takenBy || '') ? 'are' : 'is'} on it!</b> This job is already underway.</div>` : !live || j.local ? '' : j.status === 'done' ? '' : `
+  const voteUI = j.status === 'soon' ? `<div class="voteBox"><b>Not yet!</b> This job opens in a later session. Keep an eye on the board.</div>` : j.status === 'taken' ? `<div class="voteBox"><b>${esc(j.takenBy || 'The party')} ${/&| and |,/.test(j.takenBy || '') ? 'are' : 'is'} on it!</b> This job is already underway.</div>` : !live ? '' : j.status === 'done' ? '' : `
     <div class="voteBox">
       <b>${names.length ? 'Heroes who want this job: ' + names.map(esc).join(', ') : 'Nobody has picked this job yet.'}</b>
       ${mine ? `<button class="btn plank small" id="unvote">Take back my vote</button>` : `
@@ -390,7 +389,7 @@ function openJob(id, refresh){
   if ($('#unvote')) $('#unvote').onclick = async () => { try { await window.BOARD.unvote(j.id); } catch (e) { $('#vmsg').textContent = 'That didn\'t work. Try again.'; } };
 }
 window.BOARD.setJobs = list => { JOBS = freshJobs(list); renderJobs(); };
-window.BOARD.setNext = n => { if (n) { C.next = nextIsOld(n) ? { ...BASE_NEXT } : { ...BASE_NEXT, ...n }; drawNext(); if (window.BOARD.setEvents) drawCal(); } };
+window.BOARD.setNext = n => { if (n) { C.next = nextIsOld(n) ? { ...BASE_NEXT } : { ...BASE_NEXT, ...n, ...(/old mine road/i.test(n.what || '') ? { what: BASE_NEXT.what } : {}) }; drawNext(); if (window.BOARD.setEvents) drawCal(); } };
 window.BOARD.setLive = on => { $('#liveTag').classList.toggle('hidden', !on); };
 document.querySelectorAll('.board-tabs button').forEach(b => b.onclick = () => {
   document.querySelectorAll('.board-tabs button').forEach(x => x.setAttribute('aria-pressed', x === b));

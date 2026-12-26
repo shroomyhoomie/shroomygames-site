@@ -11,7 +11,7 @@ window.CAMPAIGN = {
   pitch: "Hollowmere is a sleepy lakeside town where the fish are fat, the bread is warm and nothing exciting ever happens. Lately, though, something small and scaly has been raiding the mill at night, strange lights drift under the lake, and a very odd wizard has bought the crooked tower on the hill. The town needs help. The job board is full.",
 
   // Next session: update after each session. at = local date and time "YYYY-MM-DDTHH:MM" (powers the countdown and calendar buttons)
-  next: { at: "2027-01-09T20:00", when: "Saturday, January 9 at 8pm", where: "TBD", what: "Session 2: Scale Givers. Up the old mine road to meet the Coppertail kobolds!" },
+  next: { at: "2027-01-09T20:00", when: "Saturday, January 9 at 8pm", where: "TBD", what: "Session 2: Scale Givers. Back down the tunnel under the mill, all the way this time!" },
 
   // ---------- CALENDAR ----------
   // Saved copy of the calendar. The DM kit's Live Board edits the live one. date "YYYY-MM-DD", time "18:00" (leave out for all day)
