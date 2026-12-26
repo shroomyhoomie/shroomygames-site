@@ -7,9 +7,9 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261226c">
-<script src="icons.js?v=20261226c"></script>
-<script src="data.js?v=20261226c"></script>
+<link rel="stylesheet" href="style.css?v=20261226e">
+<script src="icons.js?v=20261226e"></script>
+<script src="data.js?v=20261226e"></script>
 <style>
 /* ===== interactive layer (Dec 24 2026): village scene, rooms, Nib, celebrations, adventure map ===== */
 body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
@@ -283,8 +283,9 @@ function nextIsOld(n){
 const RANK = { soon: 0, open: 1, taken: 2, done: 3 };
 function freshJobs(list){
   const base = id => BASE_JOBS.find(j => j.id === id), behind = j => { const b = base(j.id); return b && RANK[b.status] >= 2 && (RANK[j.status] ?? 1) < RANK[b.status]; };
-  const old = list.some(behind);
-  return !old ? list : list.map(j => { const b = base(j.id); return behind(j) ? { ...j, status: b.status, takenBy: b.takenBy || '' } : b && b.status === 'soon' && j.status === 'open' ? { ...j, status: 'soon' } : j; });
+  // the live board wins, except for jobs already finished in a played session; brand new notices show until they are pinned live
+  return list.map(j => behind(j) ? { ...j, status: base(j.id).status, takenBy: base(j.id).takenBy || '' } : j)
+    .concat(BASE_JOBS.filter(b => b.id === 'spoons' && !list.some(j => j.id === b.id)).map(b => ({ ...b, order: 2.5, votes: {}, local: true })));
 }
 const freshEvents = l => l.filter(e => { const no = e && sessionNo(e.title); return !(no !== null && no !== undefined && no <= PLAYED && Date.parse(e.date + 'T23:59') >= Date.now()); });
 const freshLog = l => l.concat((C.log || []).filter(b => !l.some(x => +x.n === +b.n)));
@@ -366,7 +367,7 @@ function openJob(id, refresh){
   const j = JOBS.find(x => x.id === id); if (!j) return; OPEN_ID = id;
   const live = window.BOARD.live, mine = live && j.votes && j.votes[window.BOARD.uid];
   const names = votesOf(j);
-  const voteUI = j.status === 'soon' ? `<div class="voteBox"><b>Not yet!</b> This job opens in a later session. Keep an eye on the board.</div>` : j.status === 'taken' ? `<div class="voteBox"><b>${esc(j.takenBy || 'The party')} ${/&| and |,/.test(j.takenBy || '') ? 'are' : 'is'} on it!</b> This job is already underway.</div>` : !live ? '' : j.status === 'done' ? '' : `
+  const voteUI = j.status === 'soon' ? `<div class="voteBox"><b>Not yet!</b> This job opens in a later session. Keep an eye on the board.</div>` : j.status === 'taken' ? `<div class="voteBox"><b>${esc(j.takenBy || 'The party')} ${/&| and |,/.test(j.takenBy || '') ? 'are' : 'is'} on it!</b> This job is already underway.</div>` : !live || j.local ? '' : j.status === 'done' ? '' : `
     <div class="voteBox">
       <b>${names.length ? 'Heroes who want this job: ' + names.map(esc).join(', ') : 'Nobody has picked this job yet.'}</b>
       ${mine ? `<button class="btn plank small" id="unvote">Take back my vote</button>` : `
@@ -970,7 +971,7 @@ const SCENE_EGG = {
   mine: 'The Old Copper Mine. Closed for fifty years. Lately someone has been digging there again.',
   lake: 'Hollow Lake. Fishermen swear the middle stays warm, even in winter. And what are those lights?',
   tavern: 'The Sleeping Drake. Warm fire, strong cider, and the job board by the door.',
-  mill: 'Millbrook Mill. Tobin still wonders who took his grain. The heroes know, but they have not told anyone.',
+  mill: 'Millbrook Mill. The grain has stopped vanishing, and Tobin would love to know how. The heroes know, but they have not told anyone.',
   moon: 'Make a wish on a shooting star!'
 };
 let sceneW = 0;

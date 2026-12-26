@@ -24,11 +24,13 @@ window.CAMPAIGN = {
   jobs: [
     { id: "rats", title: "RATS! In My Cellar!!", from: "Bertha Plum, The Sleeping Drake tavern", reward: "5 gold each + free supper", danger: 1, status: "done", takenBy: "Roger & Dexter",
       text: "Something is gnawing through my cider barrels and it is NOT the cat. Brave souls wanted. Bring a broom. Or a sword. Probably a sword." },
-    { id: "grain", title: "Grain Thieves", from: "Tobin Ashgrove, Millbrook Mill", reward: "25 gold", danger: 2, status: "taken", takenBy: "Roger & Dexter",
+    { id: "grain", title: "Grain Thieves", from: "Tobin Ashgrove, Millbrook Mill", reward: "25 gold", danger: 2, status: "done", takenBy: "Roger & Dexter",
       text: "Three nights now, sacks of grain gone. Tiny claw prints in the flour, leading up the old road toward the Copper Mine. I'm a miller, not a monster hunter. Please help." },
-    { id: "bridge", title: "Toll Trouble at Millbrook Bridge", from: "Warden Hask, Hollowmere Watch", reward: "40 gold", danger: 2, status: "soon",
+    { id: "bridge", title: "Toll Trouble at Millbrook Bridge", from: "Warden Hask, Hollowmere Watch", reward: "40 gold", danger: 2, status: "open",
       text: "A gang of 'toll collectors' has taken the bridge and is charging travelers a silver to cross. The town never approved any toll. Persuade them to leave, or make them." },
-    { id: "glowcaps", title: "Glowcaps Needed", from: "Wren Thistlewood, Herbalist", reward: "15 gold + a healing potion", danger: 2, status: "soon",
+    { id: "spoons", title: "WHO Is Stealing My Spoons?!", from: "Bertha Plum, The Sleeping Drake tavern", reward: "Free supper for a month + a pie named after you", danger: 0, status: "open",
+      text: "Twelve spoons. One ladle. My BEST teacup, the one with the little blue flowers. All gone! Not a single coin touched. Just spoons. Who does that?! I am serving soup with a FORK. Sharp eyes wanted." },
+    { id: "glowcaps", title: "Glowcaps Needed", from: "Wren Thistlewood, Herbalist", reward: "15 gold + a healing potion", danger: 2, status: "open",
       text: "I need a basket of glowcap mushrooms from the fairy ring past the orchard. They only shine at dusk. Warning: some of the mushrooms out there scream. Do not touch the purple ones." },
     { id: "orchard", title: "Bloodsuckers in the Orchard", from: "Gemma Bramble, Bramblewick Orchard", reward: "20 gold + a barrel of cider", danger: 1, status: "soon",
       text: "Some flappy, pointy-nosed pests are draining my goats and my pickers. They come out at sundown. Bring torches and long sleeves." },
@@ -75,14 +77,14 @@ window.CAMPAIGN = {
   // Shows until the live journal has entries. Only things the heroes already know!
   journal: [
     { kind: "quest", name: "Follow Nib to the Coppertail clan", status: "open", text: "Nib, a tiny, starving kobold, ran down a second tunnel toward the hills and the old mine. His parting words: 'Great Mother will be sad if you follow!' Who is Great Mother?" },
-    { kind: "quest", name: "Grain Thieves", status: "open", text: "Tobin wants the grain thieving stopped (25 gold). We know the thief is Nib, and that he's starving... but we haven't told anyone." },
+    { kind: "quest", name: "Grain Thieves", status: "done", text: "The grain has stopped vanishing from Tobin's mill. We know the thief was Nib, and that he's starving... but we haven't told anyone." },
     { kind: "quest", name: "RATS! In My Cellar!!", status: "done", text: "Cleared the rats from Bertha's cellar at the Sleeping Drake. 5 gold each and a free supper." },
     { kind: "npc", name: "Bertha Plum", text: "Runs the Sleeping Drake tavern. Loud, floury, generous. Hates rats." },
-    { kind: "npc", name: "Tobin Ashgrove", text: "Miller at Millbrook Mill. Nervous, wants his grain back. Paying 25 gold to stop the thieves." },
+    { kind: "npc", name: "Tobin Ashgrove", text: "Miller at Millbrook Mill. Nervous. His grain is safe now, and he'd love to know how we did it." },
     { kind: "npc", name: "Torben Ashgrove", text: "Tobin's son. Was supposed to guard the mill... we found him fast asleep. Let us search the cellar." },
     { kind: "npc", name: "Nib", text: "A tiny kobold of the Coppertail clan, starving and sick with a terrible case of scale disease. Took grain 'for the babies'. Carries copper scales. We let him go." },
     { kind: "place", name: "The Sleeping Drake", text: "Hollowmere's tavern. Warm, loud, smells like cider and fresh bread. Formerly full of rats." },
-    { kind: "place", name: "Millbrook Mill", text: "Tobin's mill by the bridge. Grain keeps going missing." },
+    { kind: "place", name: "Millbrook Mill", text: "Tobin's mill by the bridge. No grain has gone missing since we visited." },
     { kind: "place", name: "The mill tunnel", text: "A kobold-sized tunnel under the mill, glittering with copper scales. It leads to a hidden grain stash, then splits toward the hills and the old mine. Something big breathes down there." }
   ],
 
